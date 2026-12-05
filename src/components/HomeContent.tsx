@@ -1,5 +1,6 @@
 import PortfolioLayout from "@/components/layout/PortfolioLayout"
 import Hero from "@/components/sections/Hero"
+import FeaturedProject from "@/components/sections/FeaturedProject"
 import About from "@/components/sections/About"
 import Skills from "@/components/sections/Skills"
 import Projects from "@/components/sections/Projects"
@@ -17,6 +18,7 @@ export default async function HomeContent({ role }: { role?: Role }) {
   return (
     <PortfolioLayout>
       <Hero headline={role?.headline} demoCheckDate={demoCheckDate} />
+      <FeaturedProject />
       <About />
       <Skills order={role?.skillOrder} />
       <Projects order={role?.projectOrder} />

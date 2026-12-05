@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${cs.title} - Case Study | John Adrian Ticatic`,
     description: cs.tagline,
     alternates: { canonical: `/projects/${cs.slug}` },
-    openGraph: { url: `/projects/${cs.slug}` },
+    openGraph: { type: "article", url: `/projects/${cs.slug}`, title: `${cs.title} - Case Study`, description: cs.tagline },
+    twitter: { card: "summary_large_image", title: `${cs.title} - Case Study`, description: cs.tagline },
   }
 }
 
