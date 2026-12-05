@@ -7,6 +7,10 @@ import { inTab, projectTabs, SKILL_FILTER_EVENT, usesSkill, type ProjectTab } fr
 
 const tabStyle = (active: boolean) => ({ fontSize:"0.8rem", minHeight:"36px", padding:"6px 14px", borderRadius:"9999px", cursor:"pointer", border:`1px solid ${active ? "var(--accent)" : "var(--border)"}`, backgroundColor: active ? "var(--accent)" : "transparent", color: active ? "#ffffff" : "var(--text)" })
 
+const cardBtn = { display:"inline-flex", alignItems:"center", minHeight:"32px", fontSize:"0.75rem", padding:"4px 12px", borderRadius:"6px", textDecoration:"none", cursor:"pointer" }
+const primaryBtn = { ...cardBtn, backgroundColor:"var(--accent)", color:"#ffffff", border:"1px solid var(--accent)", fontWeight:600 }
+const outlineBtn = { ...cardBtn, backgroundColor:"transparent", color:"var(--accent)", border:"1px solid var(--border)" }
+
 export default function Projects({ order }: { order?: string[] }) {
   const [expanded, setExpanded] = useState<string | null>(null)
   const [gallery, setGallery] = useState<{ title: string; images: string[] } | null>(null)
@@ -45,26 +49,21 @@ export default function Projects({ order }: { order?: string[] }) {
               <div style={{ display:"flex", alignItems:"center", gap:"8px" }}>
                 <h3 style={{ fontSize:"0.95rem", fontWeight:600, color:"var(--text)", margin:0 }}>{project.title}</h3>
               </div>
+              {/* Case study is the main next step, so it is the only filled button. */}
               <div style={{ display:"flex", gap:"8px", alignItems:"center", flexWrap:"wrap" }}>
-                {project.caseStudyUrl &&<a href={project.caseStudyUrl} style={{ fontSize:"0.75rem", padding:"4px 10px", borderRadius:"6px", border:"1px solid var(--border)", color:"var(--accent)", textDecoration:"none" }}>Case study</a>}
-                {project.repoUrl && <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize:"0.75rem", padding:"4px 10px", borderRadius:"6px", border:"1px solid var(--border)", color:"var(--accent)", textDecoration:"none" }}>Repo</a>}
+                {project.caseStudyUrl && <a href={project.caseStudyUrl} style={primaryBtn}>Case study</a>}
+                {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" style={outlineBtn}>Live demo</a>}
                 {project.videoUrl && (
-                  <button
-                    onClick={() => setGallery({ title: `${project.title} (demo tour)`, images: [project.videoUrl!] })}
-                    style={{ fontSize:"0.75rem", padding:"4px 10px", borderRadius:"6px", border:"1px solid var(--accent)", backgroundColor:"transparent", color:"var(--accent)", cursor:"pointer" }}
-                  >
+                  <button onClick={() => setGallery({ title: `${project.title} (demo tour)`, images: [project.videoUrl!] })} style={outlineBtn}>
                     ▶ Watch demo
                   </button>
                 )}
                 {project.images && project.images.length > 0 && (
-                  <button
-                    onClick={() => setGallery({ title: project.title, images: project.images! })}
-                    style={{ fontSize:"0.75rem", padding:"4px 10px", borderRadius:"6px", backgroundColor:"var(--accent)", color:"#ffffff", border:"none", cursor:"pointer" }}
-                  >
-                    View Screenshot
+                  <button onClick={() => setGallery({ title: project.title, images: project.images! })} style={outlineBtn}>
+                    Screenshots
                   </button>
                 )}
-                {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize:"0.75rem", padding:"4px 10px", borderRadius:"6px", backgroundColor:"var(--accent)", color:"#ffffff", textDecoration:"none" }}>Live</a>}
+                {project.repoUrl && <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" style={outlineBtn}>Repo</a>}
               </div>
             </div>
             <p style={{ fontSize:"0.875rem", color:"var(--muted)", marginBottom:"12px", lineHeight:1.6 }}>{project.description}</p>

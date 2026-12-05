@@ -6,12 +6,13 @@ interface Message {
   content: string
 }
 
+// Starter questions a recruiter is likely to ask; unused ones stay visible after each answer.
 const suggestions = [
+  "What's his strongest project?",
   "Is he open to remote work?",
-  "What technologies does he know?",
-  "Which projects can I try live?",
-  "What is his work experience?",
-  "How do I contact him?",
+  "What's his tech stack?",
+  "What has he built at work?",
+  "How do I contact him or book a call?",
 ]
 
 function formatMessage(text: string) {
@@ -54,7 +55,7 @@ export default function ChatWidget() {
   return (
     <div style={{ position:"fixed", bottom:"24px", right:"24px", zIndex:1000 }}>
       {open && (
-        <div style={{ width:"340px", height:"480px", borderRadius:"12px", border:"1px solid var(--border)", backgroundColor:"var(--canvas)", display:"flex", flexDirection:"column", marginBottom:"12px", boxShadow:"0 8px 32px rgba(0,0,0,0.12)" }}>
+        <div style={{ width:"min(340px, calc(100vw - 32px))", height:"min(480px, calc(100dvh - 120px))", borderRadius:"12px", border:"1px solid var(--border)", backgroundColor:"var(--canvas)", display:"flex", flexDirection:"column", marginBottom:"12px", boxShadow:"0 8px 32px rgba(0,0,0,0.12)" }}>
           <div style={{ padding:"16px", borderBottom:"1px solid var(--border)", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
             <div>
               <p style={{ margin:0, fontWeight:600, fontSize:"0.875rem", color:"var(--text)" }}>Portfolio Assistant</p>
@@ -76,10 +77,10 @@ export default function ChatWidget() {
                 <div style={{ padding:"8px 12px", borderRadius:"8px", fontSize:"0.8rem", backgroundColor:"var(--surface)", color:"var(--muted)", border:"1px solid var(--border)" }}>Thinking...</div>
               </div>
             )}
-            {messages.length === 1 && (
+            {!loading && suggestions.some((s) => !messages.some((m) => m.content === s)) && (
               <div style={{ display:"flex", flexDirection:"column", gap:"6px", marginTop:"8px" }}>
-                {suggestions.map((s) => (
-                  <button key={s} onClick={() => send(s)} style={{ textAlign:"left", padding:"6px 10px", borderRadius:"6px", border:"1px solid var(--border)", backgroundColor:"var(--surface)", color:"var(--muted)", fontSize:"0.75rem", cursor:"pointer" }}>{s}</button>
+                {suggestions.filter((s) => !messages.some((m) => m.content === s)).slice(0, messages.length === 1 ? 5 : 3).map((s) => (
+                  <button key={s} onClick={() => send(s)} style={{ textAlign:"left", minHeight:"36px", padding:"6px 10px", borderRadius:"6px", border:"1px solid var(--border)", backgroundColor:"var(--surface)", color:"var(--muted)", fontSize:"0.75rem", cursor:"pointer" }}>{s}</button>
                 ))}
               </div>
             )}
