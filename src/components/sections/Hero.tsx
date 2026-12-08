@@ -1,6 +1,7 @@
 "use client"
 import { useState } from "react"
 import { personal } from "@/data"
+import LocalTime from "@/components/LocalTime"
 
 const mailto = `mailto:${personal.email}?subject=${encodeURIComponent(`Job opportunity for ${personal.name}`)}`
 const button = { display:"inline-flex", alignItems:"center", justifyContent:"center", minHeight:"40px", padding:"8px 16px", borderRadius:"6px", fontSize:"0.85rem", fontWeight:500, textDecoration:"none", cursor:"pointer" }
@@ -38,6 +39,7 @@ export default function Hero({ headline = personal.headline, demoCheckDate }: { 
         {personal.availability}
       </p>
       <p style={{ fontSize:"0.85rem", lineHeight:1.6, color:"var(--muted)", margin:0 }}>{personal.workingHours}</p>
+      <LocalTime />
 
       <ul style={{ listStyle:"none", padding:0, margin:"24px 0", display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(140px, 1fr))", gap:"12px" }}>
         {personal.highlights.map((h) => (
