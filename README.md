@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# johnadrian.dev
 
-## Getting Started
+My developer portfolio: projects, case studies, engineering notes, and live status for each demo.
 
-First, run the development server:
+**Live site:** https://johnadrian.dev
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- **Projects** with filter tabs, clickable skill chips, screenshots and short demo videos
+- **Case studies** for the main projects (`/projects/[slug]`): problem, architecture and the decisions behind it
+- **Engineering notes** written in Markdown (`content/notes`)
+- **Role pages** (`/for/full-stack`, `/for/frontend`, `/for/backend`, `/for/dotnet`) that lead with the most relevant work
+- **Live activity**: an hourly check that each live demo responds, plus recently merged pull requests from my public repos
+- **AI assistant** that answers questions about my work, through a server-side route (`/api/chat`) so the API key never reaches the browser
+- Light and dark themes, a local-time and availability line, Open Graph images, sitemap and robots
+
+## Stack
+
+- Next.js (App Router) and React, TypeScript
+- Styling with CSS variables for the light and dark themes
+- Groq API for the assistant
+- Vercel hosting and Web Analytics
+- GitHub Actions for a weekly demo health check (`.github/workflows/demo-check.yml`)
+
+## Project structure
+
+```
+src/
+  app/          routes: home, /projects/[slug], /notes/[slug], /for/[role], /api/chat
+  components/   layout and page sections
+  data/         content: profile, projects, case studies, skills, experience
+  lib/          demo status, recently shipped, notes loader, OG image helper
+content/notes/  engineering notes (Markdown)
+scripts/        demo check script used by the workflow
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Most content lives in `src/data`, so updating the site usually means editing data, not components.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The assistant needs a `GROQ_API_KEY` in `.env.local`. Everything else works without it.
