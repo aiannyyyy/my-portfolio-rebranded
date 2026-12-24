@@ -12,6 +12,11 @@
     --text:    #1f2328;
     --muted:   #636c76;
     --accent:  #2563eb;
+    --contrib-0: #ebedf0;
+    --contrib-1: #9be9a8;
+    --contrib-2: #40c463;
+    --contrib-3: #30a14e;
+    --contrib-4: #216e39;
   }
 
   .dark {
@@ -21,6 +26,11 @@
     --text:    #e6edf3;
     --muted:   #8b949e;
     --accent:  #58a6ff;
+    --contrib-0: #21262d;
+    --contrib-1: #0e4429;
+    --contrib-2: #006d32;
+    --contrib-3: #26a641;
+    --contrib-4: #39d353;
   }
 
   body {

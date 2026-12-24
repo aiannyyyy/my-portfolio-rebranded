@@ -1,3 +1,5 @@
+import ContributionGraph from "@/components/ContributionGraph"
+import type { Contributions } from "@/lib/contributions"
 import { formatCheckedTime, formatShortDate, repoLabel, type DemoReport, type ShippedItem } from "@/lib/liveStatus"
 
 const card = { padding:"18px 20px", borderRadius:"8px", border:"1px solid var(--border)", backgroundColor:"var(--surface)", minWidth:0 }
@@ -9,12 +11,19 @@ function Dot({ online }: { online: boolean }) {
   return <span aria-hidden="true" style={{ display:"inline-block", flex:"0 0 auto", width:"8px", height:"8px", borderRadius:"50%", backgroundColor: online ? "#16a34a" : "#dc2626", marginRight:"8px" }} />
 }
 
-export default function Activity({ report, shipped }: { report: DemoReport; shipped: ShippedItem[] }) {
-  if (!report.demos.length && !shipped.length) return null
+export default function Activity({ report, shipped, contributions }: { report: DemoReport; shipped: ShippedItem[]; contributions: Contributions | null }) {
+  if (!report.demos.length && !shipped.length && !contributions) return null
   return (
     <section id="activity" style={{ padding:"32px 24px", borderBottom:"1px solid var(--border)" }}>
       <h2 style={{ fontSize:"0.75rem", fontWeight:600, letterSpacing:"0.1em", textTransform:"uppercase", color:"var(--accent)", marginBottom:"8px" }}>Live activity</h2>
       <p style={{ fontSize:"0.8rem", color:"var(--muted)", margin:"0 0 20px" }}>Updated automatically every hour.</p>
+      {contributions && (
+        <div style={{ ...card, marginBottom:"12px" }}>
+          <h3 style={cardTitle}>{contributions.total.toLocaleString("en-US")} GitHub contributions in the last year</h3>
+          <p style={cardNote}>Includes work in private repos, shown as counts only.</p>
+          <ContributionGraph data={contributions} />
+        </div>
+      )}
       <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap:"12px" }}>
         {report.demos.length > 0 && (
           <div style={card}>
