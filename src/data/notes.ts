@@ -12,6 +12,13 @@ export type Note = {
 
 export const notes: Note[] = [
   {
+    slug: "my-cv-is-also-a-photo",
+    title: "My CV is also a photo, a website and a ZIP",
+    summary: "One 32 KB file that opens as my photo, my résumé, a small site or its own source, depending on the extension. How it works, and what failed on Windows.",
+    date: "2026-12-26",
+    readMinutes: 3,
+  },
+  {
     slug: "why-i-built-a-job-assistant",
     title: "Why I built my own job assistant",
     summary: "Working onsite and looking for remote work: an app that collects jobs from 8 official sources, filters and ranks them, and leaves applying to me.",
