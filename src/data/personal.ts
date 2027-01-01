@@ -2,7 +2,7 @@
   name: "John Adrian Ticatic",
   title: "Full-Stack Developer",
   bio: "Building web apps, dashboards and internal tools with React, Next.js and Node.js.",
-  about: "I'm a Full-Stack Developer based in Batangas, Philippines, with 2+ years of experience building web and desktop applications. I work mainly with React, Next.js, Node.js and TypeScript, and VB.NET for desktop tools. At Newborn Screening Center - Southern Luzon, I started as a Computer Programmer and am now one of two IT Managers, supporting IT operations while I continue to build the internal systems the laboratory and administrative teams use: a dashboard that moves reports off Excel and a legacy LIMS, a file management system with department-based access, and small desktop tools for daily lab work. Query and backend work on Oracle made one system about 40% faster. I care about clear, reliable software that solves real problems.",
+  about: "I'm a Full-Stack Developer based in Batangas, Philippines, with 3 years of experience building web and desktop applications. I work mainly with React, Next.js, Node.js and TypeScript, and VB.NET for desktop tools. At Newborn Screening Center - Southern Luzon, I started as a Computer Programmer and am now one of two IT Managers. I support IT operations and still build the internal systems the laboratory and administrative teams use every day: a dashboard that moves reports off Excel and a legacy LIMS, a file management system with department-based access, and small desktop tools for daily lab work. Query and backend work on Oracle made one system about 40% faster. I take features from database design to deployment, and I care about clear, reliable software that solves real problems.",
   email: "john.ticatic@gmail.com",
   location: "Batangas, Philippines",
   github: "https://github.com/aiannyyyy",
@@ -18,7 +18,7 @@
   bookingUrl: "https://calendar.app.google/yShJ4xfBf5J94r92A",
   callNote: "Currently working Mon–Fri, 8am–5pm (UTC+8). Calls before or after work, or on weekends, are easiest for me.",
   highlights: [
-    { value: "2+ yrs", label: "building production web and desktop apps" },
+    { value: "3 yrs", label: "building production web and desktop apps" },
     { value: "4", label: "live demos you can try with sample data" },
     { value: "40%", label: "faster system performance after query optimization" },
     { value: "800+", label: "automated tests in my Job Application Assistant" },

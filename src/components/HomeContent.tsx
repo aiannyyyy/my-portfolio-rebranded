@@ -13,10 +13,11 @@ import ChatWidget from "@/components/ChatWidget"
 import type { Role } from "@/data/roles"
 import { getDemoCheckDate } from "@/lib/demoStatus"
 import { getDemoReport, getRecentlyShipped } from "@/lib/liveStatus"
+import { getContributions } from "@/lib/contributions"
 
 // The home page sections; a role only changes the headline and the order of projects and skills.
 export default async function HomeContent({ role }: { role?: Role }) {
-  const [demoCheckDate, report, shipped] = await Promise.all([getDemoCheckDate(), getDemoReport(), getRecentlyShipped()])
+  const [demoCheckDate, report, shipped, contributions] = await Promise.all([getDemoCheckDate(), getDemoReport(), getRecentlyShipped(), getContributions()])
   return (
     <PortfolioLayout>
       <Hero headline={role?.headline} demoCheckDate={demoCheckDate} />
@@ -24,7 +25,7 @@ export default async function HomeContent({ role }: { role?: Role }) {
       <About />
       <Skills order={role?.skillOrder} />
       <Projects order={role?.projectOrder} />
-      <Activity report={report} shipped={shipped} />
+      <Activity report={report} shipped={shipped} contributions={contributions} />
       <Notes />
       <Experience />
       <Education />

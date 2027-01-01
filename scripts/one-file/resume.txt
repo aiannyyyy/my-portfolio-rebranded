@@ -1,0 +1,42 @@
+# John Adrian Ticatic
+= Full-Stack Developer · Batangas, Philippines
+> john.ticatic@gmail.com · +63 955 822 5148 · johnadrian.dev · github.com/aiannyyyy · linkedin.com/in/johnadrianticatic
+
+## Profile
+Full-Stack Developer with **3 years of experience** building web applications, internal tools and desktop systems, from database design to deployment. I work mainly with React, Next.js, Node.js/Express and TypeScript, on Oracle, MySQL and PostgreSQL. At a newborn screening laboratory, I build systems that replace manual Excel reports and an unsupported legacy LIMS, and support IT operations as one of two IT Managers. I improved system performance by **40%** through query and backend work.
+
+## Experience
+IT Manager | Newborn Screening Center - Southern Luzon | Nov 2026 – Present
+- Continue to build and maintain the Corporate Dashboard, File Management System and desktop tools.
+- Support IT operations together with the company's other IT Manager.
+- Help plan IT projects, priorities and budget, and maintain system and IT documentation.
+
+Computer Programmer I | Newborn Screening Center - Southern Luzon | Jan 2024 – Nov 2026
+- Built a Corporate Dashboard (React, TypeScript, Node.js/Express) that reads Oracle and MySQL data and shows KPIs, replacing manual Excel reports and an unsupported legacy LIMS.
+- Improved system performance by **40%** with indexes, rewritten queries, fewer database calls per page, and summary tables and views.
+- Built a File Management System with department-based access, activity history, file previews and built-in team chat (WebSockets) in response to an ISO accreditation finding.
+- Developed VB.NET desktop tools for filter card replacement tracking, image verification with local network notifications, and accounting, with Crystal Reports.
+
+IT Support / Operator | Star Tollway Corporation | Feb 2023 – Jul 2023
+- Provided data entry and hardware/software support across company operations.
+
+## Projects
+- **Job Application Assistant** (Next.js, TypeScript, PostgreSQL): phone-first app that fetches jobs daily from 8 official job APIs, ranks them and flags scam posts, with encrypted data and 800+ automated tests. Demo: job-assistant-demo.vercel.app
+- **Task Management App** (React, TypeScript, Node.js, MongoDB): MERN app with drag-and-drop tasks, workspace collaboration and dark mode. Demo: task-management-app-rust-two.vercel.app
+- **Corporate Dashboard** (React, TypeScript, Oracle, MySQL): public version of my work dashboard with sample data. Demo: nscsl-dashboard.vercel.app
+- **File Management System** (React, TypeScript, Node.js, PostgreSQL): public version with sample data, previews and real-time chat. Demo: file-management-system-avhs.vercel.app
+
+## Skills
+- **Languages:** TypeScript, JavaScript, SQL, Python, C# / VB.NET
+- **Frontend:** React, Next.js, Tailwind CSS, Recharts
+- **Backend:** Node.js, Express, REST APIs, WebSockets
+- **Databases:** Oracle, PostgreSQL, MySQL, MongoDB, Supabase, Drizzle ORM
+- **Cloud & DevOps:** Docker, GitHub Actions, Vercel, Render, Railway
+- **Testing:** Vitest, Playwright
+- **Desktop:** VB.NET, WinForms, .NET Framework, Entity Framework, Crystal Reports, Electron.js
+
+## Education
+BS Computer Science | Batangas State University, Lipa Campus | Graduated Aug 2022
+
+## Certifications
+- Claude 101, Claude Code 101 and Introduction to Claude Cowork (Anthropic Academy, 2026)
